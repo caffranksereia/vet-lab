@@ -1,4 +1,9 @@
 from pymongo import MongoClient
+from pymongo.errors import (
+    OperationFailure,
+    PyMongoError,
+    ServerSelectionTimeoutError,
+)
 
 from .databases_config import (
     mongo_auth_source,
@@ -13,20 +18,34 @@ def get_mongo_client() -> MongoClient:
     client: MongoClient = MongoClient(
         host=mongo_host,
         port=mongo_port,
-        password=mongo_password,
         username=mongo_user,
+        password=mongo_password,
         authSource=mongo_auth_source,
+        serverSelectionTimeoutMS=5000,
     )
-    print(client.admin.command("ping"))
 
-    print(f"Host: {mongo_host!r}")
-    print(f"Port: {mongo_port}")
-    print(f"Username: {mongo_user!r}")
-    print(f"Auth source: {mongo_auth_source!r}")
-    print(f"Password length: {len(mongo_password)}")
     return client
 
 
-if __name__ == "__main__":
-    client: MongoClient = get_mongo_client()
-    client.close()
+def check_connection(client: MongoClient) -> bool:
+    try:
+        client.admin.command("ping")
+
+        print("🚀 MongoDB connected successfully!")
+        return True
+
+    except ServerSelectionTimeoutError:
+        print("⏳ MongoDB server unavailable. Connection timed out.")
+        return False
+
+    except OperationFailure as error:
+        if error.code == 18:
+            print("🔐 MongoDB authentication failed.")
+        else:
+            print("❌ MongoDB operation failed.")
+
+        return False
+
+    except PyMongoError as error:
+        print(f"❌ MongoDB connection failed: {error}")
+        return False
