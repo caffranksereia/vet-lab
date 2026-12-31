@@ -134,3 +134,13 @@ The main objectives are to improve operational efficiency, simplify data managem
 By developing this project, we aim to improve our knowledge of Object-Oriented Programming (OOP), SOLID principles, Design Patterns, Clean Code, DevOps, API Development, Software Security, and Database Design.
 
 We intend to apply these concepts throughout the development process, improving our software engineering skills and building a maintainable, scalable, and secure application.
+
+## 2. Problem Statement
+
+### What problems do veterinary clinics face?
+
+### How do these problems affect daily operations?
+
+### How are these problems currently handled?
+
+### Why is a new solution needed?
